@@ -1,0 +1,299 @@
+SELECT
+    dfe.id AS sample_id,
+    dfe.sample_text_id,
+    dfe.created_at,
+    dfe.updated_at,
+    dfe.status AS status,
+
+    -- =========================================
+    -- ANALYST
+    -- =========================================
+    analyst.id AS analyst_id,
+    analyst.name AS analyst_name,
+    analyst.signature AS analyst_sign,
+
+    -- =========================================
+    -- APPROVER / RELEASED BY
+    -- =========================================
+    approver.id AS approver_id,
+    approver.name AS approved_by,
+    approver.signature AS approver_sign,
+
+    -- =========================================
+    -- AUTHORIZER / RESULT COMPLETED BY
+    -- =========================================
+    authorizer.id AS auth_id,
+    authorizer.name AS auth_by,
+    authorizer.signature AS auth_sign,
+
+    -- =========================================
+    -- PRODUCT
+    -- =========================================
+    p.version AS version,
+    p.document_code AS doc_code,
+    p.name AS product,
+    p.erp_code AS erp_code,
+    p.product_type AS product_type,
+
+    -- =========================================
+    -- SAMPLE JSON DATA
+    -- =========================================
+    json_extract(
+        dfe.data,
+        '$."Batch Number"'
+    ) AS batch_number,
+
+    json_extract(
+        dfe.data,
+        '$."Type of Sample"'
+    ) AS type_of_sample,
+
+    'COA-' || CAST(dfe.id AS TEXT) AS coa_number,
+
+    json_extract(
+        dfe.data,
+        '$."ATR Number"'
+    ) AS atr_number,
+
+    json_extract(
+        dfe.data,
+        '$."Pre-Approval by"'
+    ) AS pre_approval_by,
+
+    json_extract(
+        dfe.data,
+        '$."Manufacturing Date"'
+    ) AS manufacturing_date,
+
+    json_extract(
+        dfe.data,
+        '$."Expiry Date"'
+    ) AS expiry_date,
+
+    json_extract(
+        dfe.data,
+        '$."Specification Number"'
+    ) AS specification_number,
+
+    -- =========================================
+    -- ANALYSIS
+    -- =========================================
+    a.id AS analysis_id,
+    a.name AS analysis_name,
+    a.alias_name AS analysis_alias,
+    a.version AS analysis_version,
+    a.type AS analysis_type,
+
+    -- =========================================
+    -- TEST METHOD
+    -- =========================================
+    tm.id AS test_method_id,
+    tm.name AS test_method_name,
+
+    -- =========================================
+    -- SAMPLE COMPONENT
+    -- =========================================
+    sc.id AS sample_component_id,
+
+    COALESCE(
+        sc.name,
+        c.name
+    ) AS component_name,
+
+    sc.type AS component_type,
+
+    -- =========================================
+    -- COMPONENT RESULT
+    -- =========================================
+    cr.value AS value,
+    cr.numeric_value AS numeric_value,
+    cr.remarks AS remarks,
+
+    CASE
+        WHEN cr.numeric_value IS NOT NULL
+            THEN CAST(cr.numeric_value AS TEXT)
+        ELSE cr.value
+    END AS result_combined,
+
+    cr.authorization_flag AS authorization_flag,
+    cr.authorization_remark AS authorization_remark,
+
+    -- =========================================
+    -- UNIT
+    -- =========================================
+    sc.unit_id AS unit_id,
+    u.name AS unit_name,
+    u.symbol AS unit_symbol,
+
+    -- =========================================
+    -- SPECIFICATION / LIMITS
+    -- =========================================
+    sc.minimum AS min_value,
+    sc.maximum AS max_value,
+    sc.acceptance_criteria AS specs,
+
+    sc.decimal_places AS decimal_places,
+    sc.rounding AS rounding,
+
+    -- =========================================
+    -- ANALYSIS START
+    -- =========================================
+    COALESCE(
+        (
+            SELECT MIN(cr2.created_at)
+            FROM app_componentresult cr2
+            INNER JOIN app_samplecomponent sc2
+                ON sc2.id = cr2.sample_component_id
+            INNER JOIN app_dynamicformentryanalysis dea2
+                ON dea2.id = sc2.entry_analysis_id
+            WHERE cr2.entry_id = dfe.id
+        ),
+        dfe.created_at
+    ) AS analysis_start,
+
+    -- =========================================
+    -- AUTHORIZED / RELEASED AT
+    -- =========================================
+    (
+        SELECT MAX(sh2.updated_at)
+        FROM app_statushistory sh2
+        WHERE sh2.entry_id = dfe.id
+          AND sh2.new_status = 'release'
+    ) AS authorized_at,
+
+    -- =========================================
+    -- RELEASE STATUS
+    -- =========================================
+    CASE
+        WHEN dfe.status = 'release'
+            THEN
+                'All results are satisfactory and comply with specifications, no investigations were open.'
+
+        WHEN dfe.status = 'rejected'
+            THEN
+                'All results are NOT satisfactory and comply with specifications, refer to investigation: '
+                || COALESCE(CAST(inv.id AS TEXT), '')
+
+        ELSE ''
+    END AS status_result
+
+FROM app_dynamicformentry dfe
+
+-- =========================================
+-- PRODUCT
+-- =========================================
+LEFT JOIN app_product p
+    ON p.id = CAST(
+        json_extract(
+            dfe.data,
+            '$."Product"'
+        ) AS INTEGER
+    )
+
+-- =========================================
+-- ANALYST
+-- =========================================
+LEFT JOIN app_user analyst
+    ON analyst.id = dfe.analyst_id
+
+-- =========================================
+-- RESULT COMPLETED / IN-PROGRESS USER
+-- Priority:
+-- completed > in_progress
+-- =========================================
+LEFT JOIN app_statushistory auth_sh
+    ON auth_sh.id = (
+        SELECT sh2.id
+        FROM app_statushistory sh2
+        WHERE sh2.entry_id = dfe.id
+          AND sh2.new_status IN (
+              'completed',
+              'in_progress'
+          )
+        ORDER BY
+            CASE
+                WHEN sh2.new_status = 'completed'
+                    THEN 1
+                WHEN sh2.new_status = 'in_progress'
+                    THEN 2
+            END,
+            sh2.updated_at DESC
+        LIMIT 1
+    )
+
+LEFT JOIN app_user authorizer
+    ON authorizer.id = auth_sh.updated_by_id
+
+-- =========================================
+-- RELEASED BY / APPROVER
+-- =========================================
+LEFT JOIN app_statushistory release_sh
+    ON release_sh.id = (
+        SELECT sh2.id
+        FROM app_statushistory sh2
+        WHERE sh2.entry_id = dfe.id
+          AND sh2.new_status = 'release'
+        ORDER BY sh2.updated_at DESC
+        LIMIT 1
+    )
+
+LEFT JOIN app_user approver
+    ON approver.id = release_sh.updated_by_id
+
+-- =========================================
+-- INVESTIGATION
+-- =========================================
+LEFT JOIN app_investigation inv
+    ON inv.sample_id = dfe.id
+
+-- =========================================
+-- ANALYSIS FLOW
+-- =========================================
+LEFT JOIN app_dynamicformentryanalysis dea
+    ON dea.entry_id = dfe.id
+
+LEFT JOIN app_analysis a
+    ON a.id = dea.analysis_id
+
+-- =========================================
+-- TEST METHOD
+-- =========================================
+LEFT JOIN app_testmethod tm
+    ON tm.id = a.test_method_id
+
+-- =========================================
+-- SAMPLE COMPONENT
+-- =========================================
+LEFT JOIN app_samplecomponent sc
+    ON sc.entry_analysis_id = dea.id
+
+-- =========================================
+-- ORIGINAL COMPONENT
+-- =========================================
+LEFT JOIN app_component c
+    ON c.id = sc.component_id
+
+-- =========================================
+-- UNIT
+-- =========================================
+LEFT JOIN app_unit u
+    ON u.id = sc.unit_id
+
+-- =========================================
+-- COMPONENT RESULT
+-- =========================================
+LEFT JOIN app_componentresult cr
+    ON cr.sample_component_id = sc.id
+    AND cr.entry_id = dfe.id
+
+-- =========================================
+-- SAMPLE ANALYSIS RESULT
+-- =========================================
+LEFT JOIN app_sampleanalysisresult sar
+    ON CAST(sar.sample_id AS TEXT) = CAST(dfe.id AS TEXT)
+
+WHERE dfe.id = :sample_id
+
+ORDER BY
+    a.name,
+    sc.id

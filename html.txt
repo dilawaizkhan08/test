@@ -1,0 +1,2371 @@
+<body>
+  <div data-raw-jinja="true" class="raw-report-wrapper">
+    <body>
+      <div>
+        <body>
+          <div data-raw-jinja="true" class="raw-report-wrapper">
+            <body>
+              <div>
+                <!DOCTYPE html>
+                <html lang="en">
+                  <head>
+                    <meta charset="UTF-8">
+                    <title>Test Report - {{ rows[0].product }}
+                    </title>
+                    <style>
+                      @page {
+                        size: A4;
+                        margin: 0;
+                      }
+                      * {
+                        box-sizing: border-box;
+                      }
+                      html,
+                      body {
+                        margin: 0;
+                        padding: 0;
+                        width: 210mm;
+                        min-height: 297mm;
+                        font-family: Arial, Helvetica, sans-serif;
+                        color: #111;
+                        background: #fff;
+                      }
+                      body {
+                        font-size: 9px;
+                      }
+                      /* =========================================================
+                      PAGE
+                      ========================================================= */
+                      .page {
+                        width: 210mm;
+                        min-height: 297mm;
+                        position: relative;
+                        padding: 17mm 13mm 25mm 13mm;
+                        page-break-after: always;
+                      }
+                      .page:last-child {
+                        page-break-after: auto;
+                      }
+                      /* =========================================================
+                      HEADER
+                      ========================================================= */
+                      .header {
+                        width: 100%;
+                        height: 26mm;
+                        position: relative;
+                        border-bottom: 1px solid #333;
+                      }
+                      .header-left {
+                        position: absolute;
+                        left: 0;
+                        top: 0;
+                        width: 33%;
+                        height: 20mm;
+                      }
+                      .header-left img {
+                        max-width: 48mm;
+                        max-height: 17mm;
+                        object-fit: contain;
+                      }
+                      .header-center {
+                        position: absolute;
+                        left: 33%;
+                        top: 7mm;
+                        width: 34%;
+                        text-align: center;
+                      }
+                      .test-report-title {
+                        font-size: 17px;
+                        font-weight: bold;
+                        color: #17263d;
+                        white-space: nowrap;
+                      }
+                      .test-report-title .box {
+                        display: inline-block;
+                        width: 8px;
+                        height: 8px;
+                        border: 2px solid #d94b5a;
+                        margin-right: 5px;
+                        vertical-align: middle;
+                      }
+                      .header-right {
+                        position: absolute;
+                        right: 0;
+                        top: 0;
+                        width: 29%;
+                        height: 20mm;
+                        text-align: right;
+                      }
+                      .header-right img {
+                        max-width: 45mm;
+                        max-height: 17mm;
+                        object-fit: contain;
+                      }
+                      /* =========================================================
+                      REPORT META
+                      ========================================================= */
+                      .report-meta {
+                        width: 100%;
+                        margin-top: 15mm;
+                        margin-bottom: 3mm;
+                        position: relative;
+                        min-height: 74mm;
+                      }
+                      .meta-left {
+                        width: 70%;
+                      }
+                      .meta-right {
+                        position: absolute;
+                        right: 0;
+                        top: 0;
+                        width: 28%;
+                        text-align: right;
+                      }
+                      .meta-row {
+                        width: 100%;
+                        min-height: 5.8mm;
+                        line-height: 5.8mm;
+                        white-space: nowrap;
+                      }
+                      .meta-label {
+                        display: inline-block;
+                        width: 59mm;
+                        font-weight: bold;
+                        vertical-align: top;
+                      }
+                      .meta-colon {
+                        display: inline-block;
+                        width: 4mm;
+                        font-weight: bold;
+                      }
+                      .meta-value {
+                        display: inline-block;
+                        width: 72mm;
+                        vertical-align: top;
+                      }
+                      .meta-value.bold {
+                        font-weight: bold;
+                      }
+                      .issued-date {
+                        font-size: 9px;
+                        margin-bottom: 3mm;
+                      }
+                      .page-number {
+                        font-size: 8px;
+                        color: #003b73;
+                        font-weight: bold;
+                      }
+                      /* =========================================================
+                      ANALYSIS TABLE
+                      ========================================================= */
+                      .analysis-table {
+                        width: 100%;
+                        border-collapse: collapse;
+                        table-layout: fixed;
+                        margin-top: 3mm;
+                        font-size: 8.5px;
+                      }
+                      .analysis-table th,
+                      .analysis-table td {
+                        border: 1px solid #b9c0c8;
+                        padding: 2.1mm 1.5mm;
+                        vertical-align: middle;
+                      }
+                      .analysis-table th {
+                        color: #003b73;
+                        font-weight: bold;
+                        text-align: center;
+                        background: #fff;
+                      }
+                      .col-number {
+                        width: 7%;
+                      }
+                      .col-parameter {
+                        width: 34%;
+                      }
+                      .col-unit {
+                        width: 13%;
+                      }
+                      .col-method {
+                        width: 30%;
+                      }
+                      .col-result {
+                        width: 16%;
+                      }
+                      .analysis-section td {
+                        font-weight: bold;
+                        color: #222;
+                        text-align: left;
+                        padding-left: 5mm;
+                        background: #f8f9fa;
+                      }
+                      .analysis-section-number {
+                        text-align: center !important;
+                        padding-left: 1.5mm !important;
+                      }
+                      .parameter {
+                        text-align: left;
+                        padding-left: 5mm !important;
+                      }
+                      .unit {
+                        text-align: center;
+                      }
+                      .method {
+                        text-align: center;
+                      }
+                      .result {
+                        text-align: center;
+                        font-weight: normal;
+                      }
+                      .remarks {
+                        display: block;
+                        font-size: 7px;
+                        margin-top: 1px;
+                        color: #555;
+                      }
+                      /* =========================================================
+                      FOOTNOTE / NOTE
+                      ========================================================= */
+                      .footnote {
+                        margin-top: 2mm;
+                        font-size: 7px;
+                        line-height: 4mm;
+                      }
+                      .note {
+                        margin-top: 2mm;
+                        font-size: 9px;
+                        line-height: 5mm;
+                      }
+                      .note-label {
+                        text-decoration: underline;
+                        font-weight: bold;
+                        color: #003b73;
+                      }
+                      /* =========================================================
+                      STAMP / CERTIFICATION
+                      ========================================================= */
+                      .certification-area {
+                        width: 100%;
+                        position: relative;
+                        height: 45mm;
+                        margin-top: 2mm;
+                      }
+                      .accreditation-logos {
+                        position: absolute;
+                        left: 0;
+                        bottom: 4mm;
+                        width: 38mm;
+                        height: 20mm;
+                      }
+                      .accreditation-logos img {
+                        max-width: 37mm;
+                        max-height: 20mm;
+                        object-fit: contain;
+                      }
+                      .stamp {
+                        position: absolute;
+                        left: 50%;
+                        transform: translateX(-50%);
+                        bottom: 1mm;
+                        width: 39mm;
+                        height: 39mm;
+                        object-fit: contain;
+                        opacity: 0.75;
+                      }
+                      /* =========================================================
+                      FOOTER
+                      ========================================================= */
+                      .footer {
+                        position: absolute;
+                        left: 13mm;
+                        right: 13mm;
+                        bottom: 7mm;
+                        height: 23mm;
+                        border-top: 1px solid #999;
+                        font-size: 7.5px;
+                      }
+                      .footer-content {
+                        display: table;
+                        width: 100%;
+                        height: 100%;
+                        table-layout: fixed;
+                        padding-top: 2mm;
+                      }
+                      .footer-left,
+                      .footer-center,
+                      .footer-right {
+                        display: table-cell;
+                        vertical-align: middle;
+                      }
+                      .footer-left {
+                        width: 37%;
+                        text-align: left;
+                        line-height: 4mm;
+                      }
+                      .footer-center {
+                        width: 26%;
+                        text-align: center;
+                      }
+                      .footer-right {
+                        width: 37%;
+                        text-align: right;
+                      }
+                      .footer-logo {
+                        max-width: 42mm;
+                        max-height: 16mm;
+                        object-fit: contain;
+                      }
+                      .footer-right-logo {
+                        max-width: 43mm;
+                        max-height: 17mm;
+                        object-fit: contain;
+                      }
+                      .footer-tagline {
+                        font-size: 6.5px;
+                        margin-top: 1mm;
+                        text-align: left;
+                      }
+                      .footer-tagline-right {
+                        font-size: 6.5px;
+                        margin-top: 1mm;
+                        text-align: right;
+                      }
+                      /* =========================================================
+                      PRINT
+                      ========================================================= */
+                      @media print {
+                        html,
+                        body {
+                          width: 210mm;
+                          min-height: 297mm;
+                        }
+                        .page {
+                          page-break-after: always;
+                        }
+                        .page:last-child {
+                          page-break-after: auto;
+                        }
+                      }
+                    </style>
+                  </head>
+                  <body>
+                    {% set total_rows = rows|length %}
+                    <div class="page">
+                      <!-- =====================================================
+HEADER
+====================================================== -->
+                      <div class="header">
+                        <div class="header-left">
+                          <img
+                               src="{{ atyab_logo }}"
+                               alt="Atyab Laboratories"
+                               >
+                        </div>
+                        <div class="header-center">
+                          <div class="test-report-title">
+                            <span class="box"></span>
+                            TEST REPORT
+                          </div>
+                        </div>
+                        <div class="header-right">
+                          <img
+                               src="{{ ais_logo }}"
+                               alt="AIS Testing & Inspection"
+                               >
+                        </div>
+                      </div>
+                      <!-- =====================================================
+SAMPLE / REPORT INFORMATION
+====================================================== -->
+                      <div class="report-meta">
+                        <div class="meta-left">
+                          <div class="meta-row">
+                            <span class="meta-label">Test Report / Certificate No</span>
+                            <span class="meta-colon">:</span>
+                            <span class="meta-value bold">
+                              {{ rows[0].coa_number }}
+                            </span>
+                          </div>
+                          <div class="meta-row">
+                            <span class="meta-label">Sample Identification</span>
+                            <span class="meta-colon">:</span>
+                            <span class="meta-value">
+                              {{ rows[0].product }}
+                            </span>
+                          </div>
+                          <div class="meta-row">
+                            <span class="meta-label">Client's Name &amp; Address</span>
+                            <span class="meta-colon">:</span>
+                            <span class="meta-value">
+                              {{ rows[0].pre_approval_by or '' }}
+                            </span>
+                          </div>
+                          <div class="meta-row">
+                            <span class="meta-label">Sample Qty</span>
+                            <span class="meta-colon">:</span>
+                            <span class="meta-value">
+                              {{ rows[0].type_of_sample or '' }}
+                            </span>
+                          </div>
+                          <div class="meta-row">
+                            <span class="meta-label">Sampling Date &amp; Time</span>
+                            <span class="meta-colon">:</span>
+                            <span class="meta-value">
+                              {{ rows[0].manufacturing_date or '' }}
+                            </span>
+                          </div>
+                          <div class="meta-row">
+                            <span class="meta-label">Date of Received &amp; Time</span>
+                            <span class="meta-colon">:</span>
+                            <span class="meta-value">
+                              {{ rows[0].created_at or '' }}
+                            </span>
+                          </div>
+                          <div class="meta-row">
+                            <span class="meta-label">Sample Condition &amp; Temperature</span>
+                            <span class="meta-colon">:</span>
+                            <span class="meta-value">
+                              Satisfactory
+                            </span>
+                          </div>
+                          <div class="meta-row">
+                            <span class="meta-label">Sampling Done By</span>
+                            <span class="meta-colon">:</span>
+                            <span class="meta-value">
+                              {{ rows[0].analyst_name or '' }}
+                            </span>
+                          </div>
+                          <div class="meta-row">
+                            <span class="meta-label">Sampling Method</span>
+                            <span class="meta-colon">:</span>
+                            <span class="meta-value">
+                              As Per Client Protocol
+                            </span>
+                          </div>
+                          <div class="meta-row">
+                            <span class="meta-label">Sampling Device</span>
+                            <span class="meta-colon">:</span>
+                            <span class="meta-value">
+                              {{ rows[0].type_of_sample or '' }}
+                            </span>
+                          </div>
+                          <div class="meta-row">
+                            <span class="meta-label">Labeling Details</span>
+                            <span class="meta-colon">:</span>
+                            <span class="meta-value">
+                              {{ rows[0].batch_number or '' }}
+                            </span>
+                          </div>
+                          <div class="meta-row">
+                            <span class="meta-label">Date Of Analysis Started</span>
+                            <span class="meta-colon">:</span>
+                            <span class="meta-value">
+                              {{ rows[0].analysis_start or '' }}
+                            </span>
+                          </div>
+                          <div class="meta-row">
+                            <span class="meta-label">Date Of Analysis Completion</span>
+                            <span class="meta-colon">:</span>
+                            <span class="meta-value">
+                              {{ rows[0].updated_at or '' }}
+                            </span>
+                          </div>
+                          <div class="meta-row">
+                            <span class="meta-label">Origin Of Sample</span>
+                            <span class="meta-colon">:</span>
+                            <span class="meta-value">
+                              {{ rows[0].type_of_sample or '' }}
+                            </span>
+                          </div>
+                          <div class="meta-row">
+                            <span class="meta-label">AFT Ref./Job #</span>
+                            <span class="meta-colon">:</span>
+                            <span class="meta-value">
+                              {{ rows[0].doc_code or '' }}
+                            </span>
+                          </div>
+                        </div>
+                        <div class="meta-right">
+                          <div class="issued-date">
+                            <strong>TR Issued Date</strong>
+                            &nbsp;:&nbsp;
+                            {{ rows[0].authorized_at or rows[0].updated_at or '' }}
+                          </div>
+                          <div class="page-number">
+                            Page 1 of 1
+                          </div>
+                        </div>
+                      </div>
+                      <!-- =====================================================
+ANALYSIS TABLE
+====================================================== -->
+                      <table class="analysis-table">
+                        <thead>
+                          <tr>
+                            <th class="col-number">#
+                            </th>
+                            <th class="col-parameter">Parameters
+                            </th>
+                            <th class="col-unit">Unit
+                            </th>
+                            <th class="col-method">Method
+                            </th>
+                            <th class="col-result">Result
+                            </th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {% set current_analysis = namespace(name='') %}
+                          {% set counter = namespace(value=0) %}
+                          {% for row in rows %}
+                          {% if current_analysis.name != row.analysis_name %}
+                          {% set current_analysis.name = row.analysis_name %}
+                          {% endif %}
+                          {% set counter.value = counter.value + 1 %}
+                          <tr>
+                            <td
+                                class="col-number"
+                                style="text-align: center;"
+                                >
+                              {{ counter.value }}
+                            </td>
+                            <td class="parameter">
+                              {{ row.component_name or row.analysis_name or '-' }}
+                              {% if row.remarks %}
+                              <span class="remarks">
+                                {{ row.remarks }}
+                              </span>
+                              {% endif %}
+                            </td>
+                            <td class="unit">
+                              {% if row.unit_symbol %}
+                              {{ row.unit_symbol }}
+                              {% elif row.unit_name %}
+                              {{ row.unit_name }}
+                              {% else %}
+                              -
+                              {% endif %}
+                            </td>
+                            <td class="method">
+                              {{ row.test_method_name or '-' }}
+                            </td>
+                            <td class="result">
+                              {% if row.numeric_value is not none %}
+                              {{ row.numeric_value }}
+                              {% elif row.value %}
+                              {{ row.value }}
+                              {% else %}
+                              -
+                              {% endif %}
+                            </td>
+                          </tr>
+                          {% endfor %}
+                        </tbody>
+                      </table>
+                      <!-- =====================================================
+ACCREDITATION FOOTNOTE
+====================================================== -->
+                      <div class="footnote">
+                        (a) ISO/IEC 17025 Accredited parameters;
+                        LOD: Limit of detection;
+                        LOQ: Limit of Quantitation;
+                      </div>
+                      <!-- =====================================================
+NOTE
+====================================================== -->
+                      <div class="note">
+                        <span class="note-label">Note:</span>
+                        &nbsp;
+                        {% if rows[0].status_result %}
+                        {{ rows[0].status_result }}
+                        {% else %}
+                        We hereby confirm that the above information is true
+                        and accurate for the above tested parameters requested
+                        by customer.
+                        {% endif %}
+                      </div>
+                      <!-- =====================================================
+STAMP / ACCREDITATION
+====================================================== -->
+                      <div class="certification-area">
+                        <div class="accreditation-logos">
+                          {% if accreditation_logo %}
+                          <img
+                               src="{{ accreditation_logo }}"
+                               alt="Accreditation"
+                               >
+                          {% endif %}
+                        </div>
+                        {% if ais_stamp %}
+                        <img
+                             class="stamp"
+                             src="{{ ais_stamp }}"
+                             alt="AIS Stamp"
+                             >
+                        {% endif %}
+                      </div>
+                      <!-- =====================================================
+FOOTER
+====================================================== -->
+                      <div class="footer">
+                        <div class="footer-content">
+                          <div class="footer-left">
+                            ☎ +968 24717218/210
+                            <br>
+                            ✉ info@ais-mea.com
+                            <br>
+                            ◉ P.O. Box: 118, P.C. 113,
+                            Al Khuwair, Sultanate of Oman
+                            <div class="footer-tagline">
+                              WHEN EXCELLENCE MATTERS
+                            </div>
+                          </div>
+                          <div class="footer-center">
+                            {% if atyab_foodtech_logo %}
+                            <img
+                                 class="footer-logo"
+                                 src="{{ atyab_foodtech_logo }}"
+                                 alt="Atyab Foodtech"
+                                 >
+                            {% endif %}
+                          </div>
+                          <div class="footer-right">
+                            {% if ais_footer_logo %}
+                            <img
+                                 class="footer-right-logo"
+                                 src="{{ ais_footer_logo }}"
+                                 alt="AIS International Services"
+                                 >
+                            {% endif %}
+                            <div class="footer-tagline-right">
+                              عندما يكون التميز مهمًا
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </body>
+                </html>
+              </div>
+            </body>
+          </div>
+        </body>
+        <style>* {
+          box-sizing: border-box;
+          }
+          body {
+            margin: 0;
+          }
+          *{
+            box-sizing:border-box;
+          }
+          body{
+            margin-top:0px;
+            margin-right:0px;
+            margin-bottom:0px;
+            margin-left:0px;
+          }
+          *{
+            box-sizing:border-box;
+          }
+          body{
+            margin-top:0px;
+            margin-right:0px;
+            margin-bottom:0px;
+            margin-left:0px;
+          }
+          *{
+            box-sizing:border-box;
+          }
+          body{
+            margin-top:0px;
+            margin-right:0px;
+            margin-bottom:0px;
+            margin-left:0px;
+          }
+          *{
+            box-sizing:border-box;
+          }
+          body{
+            margin-top:0px;
+            margin-right:0px;
+            margin-bottom:0px;
+            margin-left:0px;
+          }
+          *{
+            box-sizing:border-box;
+          }
+          body{
+            margin-top:0px;
+            margin-right:0px;
+            margin-bottom:0px;
+            margin-left:0px;
+          }
+          *{
+            box-sizing:border-box;
+          }
+          body{
+            margin-top:0px;
+            margin-right:0px;
+            margin-bottom:0px;
+            margin-left:0px;
+          }
+          *{
+            box-sizing:border-box;
+          }
+          body{
+            margin-top:0px;
+            margin-right:0px;
+            margin-bottom:0px;
+            margin-left:0px;
+          }
+          *{
+            box-sizing:border-box;
+          }
+          body{
+            margin-top:0px;
+            margin-right:0px;
+            margin-bottom:0px;
+            margin-left:0px;
+          }
+          *{
+            box-sizing:border-box;
+          }
+          body{
+            margin-top:0px;
+            margin-right:0px;
+            margin-bottom:0px;
+            margin-left:0px;
+          }
+          *{
+            box-sizing:border-box;
+          }
+          body{
+            margin-top:0px;
+            margin-right:0px;
+            margin-bottom:0px;
+            margin-left:0px;
+          }
+          *{
+            box-sizing:border-box;
+          }
+          body{
+            margin-top:0px;
+            margin-right:0px;
+            margin-bottom:0px;
+            margin-left:0px;
+          }
+          *{
+            box-sizing:border-box;
+          }
+          body{
+            margin-top:0px;
+            margin-right:0px;
+            margin-bottom:0px;
+            margin-left:0px;
+          }
+          *{
+            box-sizing:border-box;
+          }
+          body{
+            margin-top:0px;
+            margin-right:0px;
+            margin-bottom:0px;
+            margin-left:0px;
+          }
+          *{
+            box-sizing:border-box;
+          }
+          body{
+            margin-top:0px;
+            margin-right:0px;
+            margin-bottom:0px;
+            margin-left:0px;
+          }
+          *{
+            box-sizing:border-box;
+          }
+          body{
+            margin-top:0px;
+            margin-right:0px;
+            margin-bottom:0px;
+            margin-left:0px;
+          }
+          *{
+            box-sizing:border-box;
+          }
+          body{
+            margin-top:0px;
+            margin-right:0px;
+            margin-bottom:0px;
+            margin-left:0px;
+          }
+          *{
+            box-sizing:border-box;
+          }
+          body{
+            margin-top:0px;
+            margin-right:0px;
+            margin-bottom:0px;
+            margin-left:0px;
+          }
+          *{
+            box-sizing:border-box;
+          }
+          body{
+            margin-top:0px;
+            margin-right:0px;
+            margin-bottom:0px;
+            margin-left:0px;
+          }
+          *{
+            box-sizing:border-box;
+          }
+          body{
+            margin-top:0px;
+            margin-right:0px;
+            margin-bottom:0px;
+            margin-left:0px;
+          }
+          *{
+            box-sizing:border-box;
+          }
+          body{
+            margin-top:0px;
+            margin-right:0px;
+            margin-bottom:0px;
+            margin-left:0px;
+          }
+          *{
+            box-sizing:border-box;
+          }
+          body{
+            margin-top:0px;
+            margin-right:0px;
+            margin-bottom:0px;
+            margin-left:0px;
+          }
+          *{
+            box-sizing:border-box;
+          }
+          body{
+            margin-top:0px;
+            margin-right:0px;
+            margin-bottom:0px;
+            margin-left:0px;
+          }
+          *{
+            box-sizing:border-box;
+          }
+          body{
+            margin-top:0px;
+            margin-right:0px;
+            margin-bottom:0px;
+            margin-left:0px;
+          }
+          *{
+            box-sizing:border-box;
+          }
+          body{
+            margin-top:0px;
+            margin-right:0px;
+            margin-bottom:0px;
+            margin-left:0px;
+          }
+          *{
+            box-sizing:border-box;
+          }
+          body{
+            margin-top:0px;
+            margin-right:0px;
+            margin-bottom:0px;
+            margin-left:0px;
+          }
+          *{
+            box-sizing:border-box;
+          }
+          body{
+            margin-top:0px;
+            margin-right:0px;
+            margin-bottom:0px;
+            margin-left:0px;
+          }
+          *{
+            box-sizing:border-box;
+          }
+          body{
+            margin-top:0px;
+            margin-right:0px;
+            margin-bottom:0px;
+            margin-left:0px;
+          }
+          *{
+            box-sizing:border-box;
+          }
+          body{
+            margin-top:0px;
+            margin-right:0px;
+            margin-bottom:0px;
+            margin-left:0px;
+          }
+          *{
+            box-sizing:border-box;
+          }
+          body{
+            margin-top:0px;
+            margin-right:0px;
+            margin-bottom:0px;
+            margin-left:0px;
+          }
+          *{
+            box-sizing:border-box;
+          }
+          body{
+            margin-top:0px;
+            margin-right:0px;
+            margin-bottom:0px;
+            margin-left:0px;
+          }
+          *{
+            box-sizing:border-box;
+          }
+          body{
+            margin-top:0px;
+            margin-right:0px;
+            margin-bottom:0px;
+            margin-left:0px;
+          }
+          *{
+            box-sizing:border-box;
+          }
+          body{
+            margin-top:0px;
+            margin-right:0px;
+            margin-bottom:0px;
+            margin-left:0px;
+          }
+          *{
+            box-sizing:border-box;
+          }
+          body{
+            margin-top:0px;
+            margin-right:0px;
+            margin-bottom:0px;
+            margin-left:0px;
+          }
+          *{
+            box-sizing:border-box;
+          }
+          body{
+            margin-top:0px;
+            margin-right:0px;
+            margin-bottom:0px;
+            margin-left:0px;
+          }
+          *{
+            box-sizing:border-box;
+          }
+          body{
+            margin-top:0px;
+            margin-right:0px;
+            margin-bottom:0px;
+            margin-left:0px;
+          }
+          *{
+            box-sizing:border-box;
+          }
+          body{
+            margin-top:0px;
+            margin-right:0px;
+            margin-bottom:0px;
+            margin-left:0px;
+          }
+          *{
+            box-sizing:border-box;
+          }
+          body{
+            margin-top:0px;
+            margin-right:0px;
+            margin-bottom:0px;
+            margin-left:0px;
+          }
+          *{
+            box-sizing:border-box;
+          }
+          body{
+            margin-top:0px;
+            margin-right:0px;
+            margin-bottom:0px;
+            margin-left:0px;
+          }
+          *{
+            box-sizing:border-box;
+          }
+          body{
+            margin-top:0px;
+            margin-right:0px;
+            margin-bottom:0px;
+            margin-left:0px;
+          }
+          *{
+            box-sizing:border-box;
+          }
+          body{
+            margin-top:0px;
+            margin-right:0px;
+            margin-bottom:0px;
+            margin-left:0px;
+          }
+          *{
+            box-sizing:border-box;
+          }
+          body{
+            margin-top:0px;
+            margin-right:0px;
+            margin-bottom:0px;
+            margin-left:0px;
+          }
+          *{
+            box-sizing:border-box;
+          }
+          body{
+            margin-top:0px;
+            margin-right:0px;
+            margin-bottom:0px;
+            margin-left:0px;
+          }
+          *{
+            box-sizing:border-box;
+          }
+          body{
+            margin-top:0px;
+            margin-right:0px;
+            margin-bottom:0px;
+            margin-left:0px;
+          }
+          *{
+            box-sizing:border-box;
+          }
+          body{
+            margin-top:0px;
+            margin-right:0px;
+            margin-bottom:0px;
+            margin-left:0px;
+          }
+          *{
+            box-sizing:border-box;
+          }
+          body{
+            margin-top:0px;
+            margin-right:0px;
+            margin-bottom:0px;
+            margin-left:0px;
+          }
+          *{
+            box-sizing:border-box;
+          }
+          body{
+            margin-top:0px;
+            margin-right:0px;
+            margin-bottom:0px;
+            margin-left:0px;
+          }
+          *{
+            box-sizing:border-box;
+          }
+          body{
+            margin-top:0px;
+            margin-right:0px;
+            margin-bottom:0px;
+            margin-left:0px;
+          }
+          *{
+            box-sizing:border-box;
+          }
+          body{
+            margin-top:0px;
+            margin-right:0px;
+            margin-bottom:0px;
+            margin-left:0px;
+          }
+          *{
+            box-sizing:border-box;
+          }
+          body{
+            margin-top:0px;
+            margin-right:0px;
+            margin-bottom:0px;
+            margin-left:0px;
+          }
+          *{
+            box-sizing:border-box;
+          }
+          body{
+            margin-top:0px;
+            margin-right:0px;
+            margin-bottom:0px;
+            margin-left:0px;
+          }
+          *{
+            box-sizing:border-box;
+          }
+          body{
+            margin-top:0px;
+            margin-right:0px;
+            margin-bottom:0px;
+            margin-left:0px;
+          }
+          *{
+            box-sizing:border-box;
+          }
+          body{
+            margin-top:0px;
+            margin-right:0px;
+            margin-bottom:0px;
+            margin-left:0px;
+          }
+          *{
+            box-sizing:border-box;
+          }
+          body{
+            margin-top:0px;
+            margin-right:0px;
+            margin-bottom:0px;
+            margin-left:0px;
+          }
+          *{
+            box-sizing:border-box;
+          }
+          body{
+            margin-top:0px;
+            margin-right:0px;
+            margin-bottom:0px;
+            margin-left:0px;
+          }
+          *{
+            box-sizing:border-box;
+          }
+          body{
+            margin-top:0px;
+            margin-right:0px;
+            margin-bottom:0px;
+            margin-left:0px;
+          }
+          *{
+            box-sizing:border-box;
+          }
+          body{
+            margin-top:0px;
+            margin-right:0px;
+            margin-bottom:0px;
+            margin-left:0px;
+          }
+          *{
+            box-sizing:border-box;
+          }
+          body{
+            margin-top:0px;
+            margin-right:0px;
+            margin-bottom:0px;
+            margin-left:0px;
+          }
+          *{
+            box-sizing:border-box;
+          }
+          body{
+            margin-top:0px;
+            margin-right:0px;
+            margin-bottom:0px;
+            margin-left:0px;
+          }
+          *{
+            box-sizing:border-box;
+          }
+          body{
+            margin-top:0px;
+            margin-right:0px;
+            margin-bottom:0px;
+            margin-left:0px;
+          }
+          *{
+            box-sizing:border-box;
+          }
+          body{
+            margin-top:0px;
+            margin-right:0px;
+            margin-bottom:0px;
+            margin-left:0px;
+          }
+          *{
+            box-sizing:border-box;
+          }
+          body{
+            margin-top:0px;
+            margin-right:0px;
+            margin-bottom:0px;
+            margin-left:0px;
+          }
+          *{
+            box-sizing:border-box;
+          }
+          body{
+            margin-top:0px;
+            margin-right:0px;
+            margin-bottom:0px;
+            margin-left:0px;
+          }
+          *{
+            box-sizing:border-box;
+          }
+          body{
+            margin-top:0px;
+            margin-right:0px;
+            margin-bottom:0px;
+            margin-left:0px;
+          }
+          *{
+            box-sizing:border-box;
+          }
+          body{
+            margin-top:0px;
+            margin-right:0px;
+            margin-bottom:0px;
+            margin-left:0px;
+          }
+          *{
+            box-sizing:border-box;
+          }
+          body{
+            margin-top:0px;
+            margin-right:0px;
+            margin-bottom:0px;
+            margin-left:0px;
+          }
+          *{
+            box-sizing:border-box;
+          }
+          body{
+            margin-top:0px;
+            margin-right:0px;
+            margin-bottom:0px;
+            margin-left:0px;
+          }
+          *{
+            box-sizing:border-box;
+          }
+          body{
+            margin-top:0px;
+            margin-right:0px;
+            margin-bottom:0px;
+            margin-left:0px;
+          }
+          *{
+            box-sizing:border-box;
+          }
+          body{
+            margin-top:0px;
+            margin-right:0px;
+            margin-bottom:0px;
+            margin-left:0px;
+          }
+          *{
+            box-sizing:border-box;
+          }
+          body{
+            margin-top:0px;
+            margin-right:0px;
+            margin-bottom:0px;
+            margin-left:0px;
+          }
+          *{
+            box-sizing:border-box;
+          }
+          body{
+            margin-top:0px;
+            margin-right:0px;
+            margin-bottom:0px;
+            margin-left:0px;
+          }
+          *{
+            box-sizing:border-box;
+          }
+          body{
+            margin-top:0px;
+            margin-right:0px;
+            margin-bottom:0px;
+            margin-left:0px;
+          }
+          *{
+            box-sizing:border-box;
+          }
+          body{
+            margin-top:0px;
+            margin-right:0px;
+            margin-bottom:0px;
+            margin-left:0px;
+          }
+          *{
+            box-sizing:border-box;
+          }
+          body{
+            margin-top:0px;
+            margin-right:0px;
+            margin-bottom:0px;
+            margin-left:0px;
+          }
+          *{
+            box-sizing:border-box;
+          }
+          body{
+            margin-top:0px;
+            margin-right:0px;
+            margin-bottom:0px;
+            margin-left:0px;
+          }
+          *{
+            box-sizing:border-box;
+          }
+          body{
+            margin-top:0px;
+            margin-right:0px;
+            margin-bottom:0px;
+            margin-left:0px;
+          }
+          *{
+            box-sizing:border-box;
+          }
+          body{
+            margin-top:0px;
+            margin-right:0px;
+            margin-bottom:0px;
+            margin-left:0px;
+          }
+          *{
+            box-sizing:border-box;
+          }
+          body{
+            margin-top:0px;
+            margin-right:0px;
+            margin-bottom:0px;
+            margin-left:0px;
+          }
+          *{
+            box-sizing:border-box;
+          }
+          body{
+            margin-top:0px;
+            margin-right:0px;
+            margin-bottom:0px;
+            margin-left:0px;
+          }
+          *{
+            box-sizing:border-box;
+          }
+          body{
+            margin-top:0px;
+            margin-right:0px;
+            margin-bottom:0px;
+            margin-left:0px;
+          }
+          *{
+            box-sizing:border-box;
+          }
+          body{
+            margin-top:0px;
+            margin-right:0px;
+            margin-bottom:0px;
+            margin-left:0px;
+          }
+          *{
+            box-sizing:border-box;
+          }
+          body{
+            margin-top:0px;
+            margin-right:0px;
+            margin-bottom:0px;
+            margin-left:0px;
+          }
+          *{
+            box-sizing:border-box;
+          }
+          body{
+            margin-top:0px;
+            margin-right:0px;
+            margin-bottom:0px;
+            margin-left:0px;
+          }
+          *{
+            box-sizing:border-box;
+          }
+          body{
+            margin-top:0px;
+            margin-right:0px;
+            margin-bottom:0px;
+            margin-left:0px;
+          }
+          *{
+            box-sizing:border-box;
+          }
+          body{
+            margin-top:0px;
+            margin-right:0px;
+            margin-bottom:0px;
+            margin-left:0px;
+          }
+          *{
+            box-sizing:border-box;
+          }
+          body{
+            margin-top:0px;
+            margin-right:0px;
+            margin-bottom:0px;
+            margin-left:0px;
+          }
+          *{
+            box-sizing:border-box;
+          }
+          body{
+            margin-top:0px;
+            margin-right:0px;
+            margin-bottom:0px;
+            margin-left:0px;
+          }
+          *{
+            box-sizing:border-box;
+          }
+          body{
+            margin-top:0px;
+            margin-right:0px;
+            margin-bottom:0px;
+            margin-left:0px;
+          }
+          *{
+            box-sizing:border-box;
+          }
+          body{
+            margin-top:0px;
+            margin-right:0px;
+            margin-bottom:0px;
+            margin-left:0px;
+          }
+          *{
+            box-sizing:border-box;
+          }
+          body{
+            margin-top:0px;
+            margin-right:0px;
+            margin-bottom:0px;
+            margin-left:0px;
+          }
+          *{
+            box-sizing:border-box;
+          }
+          body{
+            margin-top:0px;
+            margin-right:0px;
+            margin-bottom:0px;
+            margin-left:0px;
+          }
+          *{
+            box-sizing:border-box;
+          }
+          body{
+            margin-top:0px;
+            margin-right:0px;
+            margin-bottom:0px;
+            margin-left:0px;
+          }
+          *{
+            box-sizing:border-box;
+          }
+          body{
+            margin-top:0px;
+            margin-right:0px;
+            margin-bottom:0px;
+            margin-left:0px;
+          }
+          *{
+            box-sizing:border-box;
+          }
+          body{
+            margin-top:0px;
+            margin-right:0px;
+            margin-bottom:0px;
+            margin-left:0px;
+          }
+          *{
+            box-sizing:border-box;
+          }
+          body{
+            margin-top:0px;
+            margin-right:0px;
+            margin-bottom:0px;
+            margin-left:0px;
+          }
+        </style>
+      </div>
+    </body>
+  </div>
+</body>
+<style>* {
+  box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+  }
+  *{
+    box-sizing:border-box;
+  }
+  body{
+    margin-top:0px;
+    margin-right:0px;
+    margin-bottom:0px;
+    margin-left:0px;
+  }
+  *{
+    box-sizing:border-box;
+  }
+  body{
+    margin-top:0px;
+    margin-right:0px;
+    margin-bottom:0px;
+    margin-left:0px;
+  }
+  *{
+    box-sizing:border-box;
+  }
+  body{
+    margin-top:0px;
+    margin-right:0px;
+    margin-bottom:0px;
+    margin-left:0px;
+  }
+  *{
+    box-sizing:border-box;
+  }
+  body{
+    margin-top:0px;
+    margin-right:0px;
+    margin-bottom:0px;
+    margin-left:0px;
+  }
+  *{
+    box-sizing:border-box;
+  }
+  body{
+    margin-top:0px;
+    margin-right:0px;
+    margin-bottom:0px;
+    margin-left:0px;
+  }
+  *{
+    box-sizing:border-box;
+  }
+  body{
+    margin-top:0px;
+    margin-right:0px;
+    margin-bottom:0px;
+    margin-left:0px;
+  }
+  *{
+    box-sizing:border-box;
+  }
+  body{
+    margin-top:0px;
+    margin-right:0px;
+    margin-bottom:0px;
+    margin-left:0px;
+  }
+  *{
+    box-sizing:border-box;
+  }
+  body{
+    margin-top:0px;
+    margin-right:0px;
+    margin-bottom:0px;
+    margin-left:0px;
+  }
+  *{
+    box-sizing:border-box;
+  }
+  body{
+    margin-top:0px;
+    margin-right:0px;
+    margin-bottom:0px;
+    margin-left:0px;
+  }
+  *{
+    box-sizing:border-box;
+  }
+  body{
+    margin-top:0px;
+    margin-right:0px;
+    margin-bottom:0px;
+    margin-left:0px;
+  }
+  *{
+    box-sizing:border-box;
+  }
+  body{
+    margin-top:0px;
+    margin-right:0px;
+    margin-bottom:0px;
+    margin-left:0px;
+  }
+  *{
+    box-sizing:border-box;
+  }
+  body{
+    margin-top:0px;
+    margin-right:0px;
+    margin-bottom:0px;
+    margin-left:0px;
+  }
+  *{
+    box-sizing:border-box;
+  }
+  body{
+    margin-top:0px;
+    margin-right:0px;
+    margin-bottom:0px;
+    margin-left:0px;
+  }
+  *{
+    box-sizing:border-box;
+  }
+  body{
+    margin-top:0px;
+    margin-right:0px;
+    margin-bottom:0px;
+    margin-left:0px;
+  }
+  *{
+    box-sizing:border-box;
+  }
+  body{
+    margin-top:0px;
+    margin-right:0px;
+    margin-bottom:0px;
+    margin-left:0px;
+  }
+  *{
+    box-sizing:border-box;
+  }
+  body{
+    margin-top:0px;
+    margin-right:0px;
+    margin-bottom:0px;
+    margin-left:0px;
+  }
+  *{
+    box-sizing:border-box;
+  }
+  body{
+    margin-top:0px;
+    margin-right:0px;
+    margin-bottom:0px;
+    margin-left:0px;
+  }
+  *{
+    box-sizing:border-box;
+  }
+  body{
+    margin-top:0px;
+    margin-right:0px;
+    margin-bottom:0px;
+    margin-left:0px;
+  }
+  *{
+    box-sizing:border-box;
+  }
+  body{
+    margin-top:0px;
+    margin-right:0px;
+    margin-bottom:0px;
+    margin-left:0px;
+  }
+  *{
+    box-sizing:border-box;
+  }
+  body{
+    margin-top:0px;
+    margin-right:0px;
+    margin-bottom:0px;
+    margin-left:0px;
+  }
+  *{
+    box-sizing:border-box;
+  }
+  body{
+    margin-top:0px;
+    margin-right:0px;
+    margin-bottom:0px;
+    margin-left:0px;
+  }
+  *{
+    box-sizing:border-box;
+  }
+  body{
+    margin-top:0px;
+    margin-right:0px;
+    margin-bottom:0px;
+    margin-left:0px;
+  }
+  *{
+    box-sizing:border-box;
+  }
+  body{
+    margin-top:0px;
+    margin-right:0px;
+    margin-bottom:0px;
+    margin-left:0px;
+  }
+  *{
+    box-sizing:border-box;
+  }
+  body{
+    margin-top:0px;
+    margin-right:0px;
+    margin-bottom:0px;
+    margin-left:0px;
+  }
+  *{
+    box-sizing:border-box;
+  }
+  body{
+    margin-top:0px;
+    margin-right:0px;
+    margin-bottom:0px;
+    margin-left:0px;
+  }
+  *{
+    box-sizing:border-box;
+  }
+  body{
+    margin-top:0px;
+    margin-right:0px;
+    margin-bottom:0px;
+    margin-left:0px;
+  }
+  *{
+    box-sizing:border-box;
+  }
+  body{
+    margin-top:0px;
+    margin-right:0px;
+    margin-bottom:0px;
+    margin-left:0px;
+  }
+  *{
+    box-sizing:border-box;
+  }
+  body{
+    margin-top:0px;
+    margin-right:0px;
+    margin-bottom:0px;
+    margin-left:0px;
+  }
+  *{
+    box-sizing:border-box;
+  }
+  body{
+    margin-top:0px;
+    margin-right:0px;
+    margin-bottom:0px;
+    margin-left:0px;
+  }
+  *{
+    box-sizing:border-box;
+  }
+  body{
+    margin-top:0px;
+    margin-right:0px;
+    margin-bottom:0px;
+    margin-left:0px;
+  }
+  *{
+    box-sizing:border-box;
+  }
+  body{
+    margin-top:0px;
+    margin-right:0px;
+    margin-bottom:0px;
+    margin-left:0px;
+  }
+  *{
+    box-sizing:border-box;
+  }
+  body{
+    margin-top:0px;
+    margin-right:0px;
+    margin-bottom:0px;
+    margin-left:0px;
+  }
+  *{
+    box-sizing:border-box;
+  }
+  body{
+    margin-top:0px;
+    margin-right:0px;
+    margin-bottom:0px;
+    margin-left:0px;
+  }
+  *{
+    box-sizing:border-box;
+  }
+  body{
+    margin-top:0px;
+    margin-right:0px;
+    margin-bottom:0px;
+    margin-left:0px;
+  }
+  *{
+    box-sizing:border-box;
+  }
+  body{
+    margin-top:0px;
+    margin-right:0px;
+    margin-bottom:0px;
+    margin-left:0px;
+  }
+  *{
+    box-sizing:border-box;
+  }
+  body{
+    margin-top:0px;
+    margin-right:0px;
+    margin-bottom:0px;
+    margin-left:0px;
+  }
+  *{
+    box-sizing:border-box;
+  }
+  body{
+    margin-top:0px;
+    margin-right:0px;
+    margin-bottom:0px;
+    margin-left:0px;
+  }
+  *{
+    box-sizing:border-box;
+  }
+  body{
+    margin-top:0px;
+    margin-right:0px;
+    margin-bottom:0px;
+    margin-left:0px;
+  }
+  *{
+    box-sizing:border-box;
+  }
+  body{
+    margin-top:0px;
+    margin-right:0px;
+    margin-bottom:0px;
+    margin-left:0px;
+  }
+  *{
+    box-sizing:border-box;
+  }
+  body{
+    margin-top:0px;
+    margin-right:0px;
+    margin-bottom:0px;
+    margin-left:0px;
+  }
+  *{
+    box-sizing:border-box;
+  }
+  body{
+    margin-top:0px;
+    margin-right:0px;
+    margin-bottom:0px;
+    margin-left:0px;
+  }
+  *{
+    box-sizing:border-box;
+  }
+  body{
+    margin-top:0px;
+    margin-right:0px;
+    margin-bottom:0px;
+    margin-left:0px;
+  }
+  *{
+    box-sizing:border-box;
+  }
+  body{
+    margin-top:0px;
+    margin-right:0px;
+    margin-bottom:0px;
+    margin-left:0px;
+  }
+  *{
+    box-sizing:border-box;
+  }
+  body{
+    margin-top:0px;
+    margin-right:0px;
+    margin-bottom:0px;
+    margin-left:0px;
+  }
+  *{
+    box-sizing:border-box;
+  }
+  body{
+    margin-top:0px;
+    margin-right:0px;
+    margin-bottom:0px;
+    margin-left:0px;
+  }
+  *{
+    box-sizing:border-box;
+  }
+  body{
+    margin-top:0px;
+    margin-right:0px;
+    margin-bottom:0px;
+    margin-left:0px;
+  }
+  *{
+    box-sizing:border-box;
+  }
+  body{
+    margin-top:0px;
+    margin-right:0px;
+    margin-bottom:0px;
+    margin-left:0px;
+  }
+  *{
+    box-sizing:border-box;
+  }
+  body{
+    margin-top:0px;
+    margin-right:0px;
+    margin-bottom:0px;
+    margin-left:0px;
+  }
+  *{
+    box-sizing:border-box;
+  }
+  body{
+    margin-top:0px;
+    margin-right:0px;
+    margin-bottom:0px;
+    margin-left:0px;
+  }
+  *{
+    box-sizing:border-box;
+  }
+  body{
+    margin-top:0px;
+    margin-right:0px;
+    margin-bottom:0px;
+    margin-left:0px;
+  }
+  *{
+    box-sizing:border-box;
+  }
+  body{
+    margin-top:0px;
+    margin-right:0px;
+    margin-bottom:0px;
+    margin-left:0px;
+  }
+  *{
+    box-sizing:border-box;
+  }
+  body{
+    margin-top:0px;
+    margin-right:0px;
+    margin-bottom:0px;
+    margin-left:0px;
+  }
+  *{
+    box-sizing:border-box;
+  }
+  body{
+    margin-top:0px;
+    margin-right:0px;
+    margin-bottom:0px;
+    margin-left:0px;
+  }
+  *{
+    box-sizing:border-box;
+  }
+  body{
+    margin-top:0px;
+    margin-right:0px;
+    margin-bottom:0px;
+    margin-left:0px;
+  }
+  *{
+    box-sizing:border-box;
+  }
+  body{
+    margin-top:0px;
+    margin-right:0px;
+    margin-bottom:0px;
+    margin-left:0px;
+  }
+  *{
+    box-sizing:border-box;
+  }
+  body{
+    margin-top:0px;
+    margin-right:0px;
+    margin-bottom:0px;
+    margin-left:0px;
+  }
+  *{
+    box-sizing:border-box;
+  }
+  body{
+    margin-top:0px;
+    margin-right:0px;
+    margin-bottom:0px;
+    margin-left:0px;
+  }
+  *{
+    box-sizing:border-box;
+  }
+  body{
+    margin-top:0px;
+    margin-right:0px;
+    margin-bottom:0px;
+    margin-left:0px;
+  }
+  *{
+    box-sizing:border-box;
+  }
+  body{
+    margin-top:0px;
+    margin-right:0px;
+    margin-bottom:0px;
+    margin-left:0px;
+  }
+  *{
+    box-sizing:border-box;
+  }
+  body{
+    margin-top:0px;
+    margin-right:0px;
+    margin-bottom:0px;
+    margin-left:0px;
+  }
+  *{
+    box-sizing:border-box;
+  }
+  body{
+    margin-top:0px;
+    margin-right:0px;
+    margin-bottom:0px;
+    margin-left:0px;
+  }
+  *{
+    box-sizing:border-box;
+  }
+  body{
+    margin-top:0px;
+    margin-right:0px;
+    margin-bottom:0px;
+    margin-left:0px;
+  }
+  *{
+    box-sizing:border-box;
+  }
+  body{
+    margin-top:0px;
+    margin-right:0px;
+    margin-bottom:0px;
+    margin-left:0px;
+  }
+  *{
+    box-sizing:border-box;
+  }
+  body{
+    margin-top:0px;
+    margin-right:0px;
+    margin-bottom:0px;
+    margin-left:0px;
+  }
+  *{
+    box-sizing:border-box;
+  }
+  body{
+    margin-top:0px;
+    margin-right:0px;
+    margin-bottom:0px;
+    margin-left:0px;
+  }
+  *{
+    box-sizing:border-box;
+  }
+  body{
+    margin-top:0px;
+    margin-right:0px;
+    margin-bottom:0px;
+    margin-left:0px;
+  }
+  *{
+    box-sizing:border-box;
+  }
+  body{
+    margin-top:0px;
+    margin-right:0px;
+    margin-bottom:0px;
+    margin-left:0px;
+  }
+  *{
+    box-sizing:border-box;
+  }
+  body{
+    margin-top:0px;
+    margin-right:0px;
+    margin-bottom:0px;
+    margin-left:0px;
+  }
+  *{
+    box-sizing:border-box;
+  }
+  body{
+    margin-top:0px;
+    margin-right:0px;
+    margin-bottom:0px;
+    margin-left:0px;
+  }
+  *{
+    box-sizing:border-box;
+  }
+  body{
+    margin-top:0px;
+    margin-right:0px;
+    margin-bottom:0px;
+    margin-left:0px;
+  }
+  *{
+    box-sizing:border-box;
+  }
+  body{
+    margin-top:0px;
+    margin-right:0px;
+    margin-bottom:0px;
+    margin-left:0px;
+  }
+  *{
+    box-sizing:border-box;
+  }
+  body{
+    margin-top:0px;
+    margin-right:0px;
+    margin-bottom:0px;
+    margin-left:0px;
+  }
+  *{
+    box-sizing:border-box;
+  }
+  body{
+    margin-top:0px;
+    margin-right:0px;
+    margin-bottom:0px;
+    margin-left:0px;
+  }
+  *{
+    box-sizing:border-box;
+  }
+  body{
+    margin-top:0px;
+    margin-right:0px;
+    margin-bottom:0px;
+    margin-left:0px;
+  }
+  *{
+    box-sizing:border-box;
+  }
+  body{
+    margin-top:0px;
+    margin-right:0px;
+    margin-bottom:0px;
+    margin-left:0px;
+  }
+  *{
+    box-sizing:border-box;
+  }
+  body{
+    margin-top:0px;
+    margin-right:0px;
+    margin-bottom:0px;
+    margin-left:0px;
+  }
+  *{
+    box-sizing:border-box;
+  }
+  body{
+    margin-top:0px;
+    margin-right:0px;
+    margin-bottom:0px;
+    margin-left:0px;
+  }
+  *{
+    box-sizing:border-box;
+  }
+  body{
+    margin-top:0px;
+    margin-right:0px;
+    margin-bottom:0px;
+    margin-left:0px;
+  }
+  *{
+    box-sizing:border-box;
+  }
+  body{
+    margin-top:0px;
+    margin-right:0px;
+    margin-bottom:0px;
+    margin-left:0px;
+  }
+  *{
+    box-sizing:border-box;
+  }
+  body{
+    margin-top:0px;
+    margin-right:0px;
+    margin-bottom:0px;
+    margin-left:0px;
+  }
+  *{
+    box-sizing:border-box;
+  }
+  body{
+    margin-top:0px;
+    margin-right:0px;
+    margin-bottom:0px;
+    margin-left:0px;
+  }
+  *{
+    box-sizing:border-box;
+  }
+  body{
+    margin-top:0px;
+    margin-right:0px;
+    margin-bottom:0px;
+    margin-left:0px;
+  }
+  *{
+    box-sizing:border-box;
+  }
+  body{
+    margin-top:0px;
+    margin-right:0px;
+    margin-bottom:0px;
+    margin-left:0px;
+  }
+  *{
+    box-sizing:border-box;
+  }
+  body{
+    margin-top:0px;
+    margin-right:0px;
+    margin-bottom:0px;
+    margin-left:0px;
+  }
+  *{
+    box-sizing:border-box;
+  }
+  body{
+    margin-top:0px;
+    margin-right:0px;
+    margin-bottom:0px;
+    margin-left:0px;
+  }
+  *{
+    box-sizing:border-box;
+  }
+  body{
+    margin-top:0px;
+    margin-right:0px;
+    margin-bottom:0px;
+    margin-left:0px;
+  }
+  *{
+    box-sizing:border-box;
+  }
+  body{
+    margin-top:0px;
+    margin-right:0px;
+    margin-bottom:0px;
+    margin-left:0px;
+  }
+  *{
+    box-sizing:border-box;
+  }
+  body{
+    margin-top:0px;
+    margin-right:0px;
+    margin-bottom:0px;
+    margin-left:0px;
+  }
+  *{
+    box-sizing:border-box;
+  }
+  body{
+    margin-top:0px;
+    margin-right:0px;
+    margin-bottom:0px;
+    margin-left:0px;
+  }
+  *{
+    box-sizing:border-box;
+  }
+  body{
+    margin-top:0px;
+    margin-right:0px;
+    margin-bottom:0px;
+    margin-left:0px;
+  }
+  *{
+    box-sizing:border-box;
+  }
+  body{
+    margin-top:0px;
+    margin-right:0px;
+    margin-bottom:0px;
+    margin-left:0px;
+  }
+  *{
+    box-sizing:border-box;
+  }
+  body{
+    margin-top:0px;
+    margin-right:0px;
+    margin-bottom:0px;
+    margin-left:0px;
+  }
+  *{
+    box-sizing:border-box;
+  }
+  body{
+    margin-top:0px;
+    margin-right:0px;
+    margin-bottom:0px;
+    margin-left:0px;
+  }
+  *{
+    box-sizing:border-box;
+  }
+  body{
+    margin-top:0px;
+    margin-right:0px;
+    margin-bottom:0px;
+    margin-left:0px;
+  }
+  *{
+    box-sizing:border-box;
+  }
+  body{
+    margin-top:0px;
+    margin-right:0px;
+    margin-bottom:0px;
+    margin-left:0px;
+  }
+</style>
